@@ -60,6 +60,7 @@ h3 { font-size: 23px; }
   text-decoration: none;
 }
 .btn:hover { border-color: #3c1e44; background: #3c1e44; }
+.btn span { display: block; font-size: 13px; font-weight: 400; }
 .btn:focus-visible, .gallery:focus-visible, .photo-link:focus-visible, .photo-viewer button:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 4px;
@@ -163,7 +164,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   <div class="hero-intro">
     <h1 id="hero-title">Let’s support <span>Sophia!</span></h1>
     <p>Join us in supporting Sophia on her journey in the Search for Mr. &amp; Ms. MTC 2026. Your generosity and encouragement mean so much.</p>
-    <a class="btn" href="#donate">Support Sophia</a>
+    <a class="btn" href="#donate">Support Sophia <span>Scan the QR code</span></a>
   </div>
   <a class="photo-link hero-portrait" href="media/A9lml4NQ.jpeg">
     <img src="media/A9lml4NQ.jpeg" width="3024" height="4032" alt="Sophia wearing a white dress and holding a sunflower">
@@ -204,7 +205,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   </div>
 </section>
 <section class="section" id="donate" aria-labelledby="donate-heading">
-  <h2 id="donate-heading">Scan to donate</h2>
+  <h2 id="donate-heading">Scan to support Sophia</h2>
   <p>Any amount is sincerely appreciated.</p>
   <article class="donation">
     <div class="qr">
