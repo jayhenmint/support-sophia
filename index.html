@@ -73,9 +73,7 @@ h3 { font-size: 23px; }
 .candidate-details dd { margin: 0; font-weight: 650; }
 
 .hero-deadline { padding: 12px 0; border-block: 1px solid var(--line); }
-.hero-deadline-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; }
-.hero-deadline-date strong { color: var(--plum); }
-.hero-deadline-date time, .hero-coronation { color: var(--muted); font-size: 14px; }
+.hero-event-dates { margin: 0; color: var(--ink); font-size: 14px; }
 .canvassing-countdown { margin-top: 7px; }
 .canvassing-countdown p { margin-bottom: 7px; color: var(--muted); font-size: 13px; }
 .countdown-units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -87,7 +85,6 @@ h3 { font-size: 23px; }
   font: 400 clamp(24px, 3.8vw, 36px)/1.15 var(--serif);
   font-variant-numeric: tabular-nums;
 }
-.hero-coronation { margin: 11px 0 0; }
 
 .section, .donors { padding-block: clamp(28px, 5vw, 52px); border-top: 1px solid var(--line); }
 .gallery {
@@ -176,9 +173,9 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
       <div><dt>Section</dt><dd>Rainbow</dd></div>
     </dl>
     <div class="hero-deadline">
-      <p class="hero-deadline-date">
-        <strong>Canvassing ends</strong>
-        <time id="canvassing-deadline" datetime="2026-12-15T00:00:00+08:00">End of December 14, 2026 (PHT)</time>
+      <p class="hero-event-dates">
+        Canvassing &middot; <time id="canvassing-deadline" datetime="2026-12-15T00:00:00+08:00">December 14, 2026</time><br>
+        Coronation &middot; <time datetime="2026-12-16">December 16, 2026</time>
       </p>
       <div class="canvassing-countdown" hidden>
         <p id="countdown-label">Time remaining</p>
@@ -190,7 +187,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
         </div>
       </div>
     </div>
-    <p class="hero-coronation">Coronation &middot; <time datetime="2026-12-16">December 16, 2026</time></p>
   </div>
 </section>
 <section class="section" aria-labelledby="photos-heading">
