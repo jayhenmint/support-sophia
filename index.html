@@ -5,6 +5,11 @@
 .candidate-details div:first-child{grid-column:1/-1}
 .candidate-details dt{color:var(--muted);font-size:14px}
 .candidate-details dd{margin:0;font-weight:700;color:var(--purple)}
+.canvassing-countdown{margin:0 0 20px}
+.canvassing-countdown p{margin:0 0 8px;font-weight:700;color:var(--purple)}
+.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.countdown-units span{padding:6px 2px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:clamp(10px,2.8vw,13px)}
+.countdown-units strong{display:block;font-size:clamp(19px,5vw,28px);font-variant-numeric:tabular-nums;line-height:1.25;color:var(--purple)}
 .hero-portrait{display:block;width:100%;max-width:330px;justify-self:center}.hero-portrait img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px}
 .school-logo{display:block;width:clamp(80px,16vw,112px);height:auto;margin:0 auto 14px;border-radius:50%}
 .gallery{
@@ -36,7 +41,17 @@ html:has(.photo-viewer[open]){overflow:hidden}
   <div><dt>Grade</dt><dd>3</dd></div>
   <div><dt>Section</dt><dd>Rainbow</dd></div>
 </dl>
-<p class="date">Canvassing &middot; <time datetime="2026-12-14">December 14, 2026</time><br>Coronation &middot; <time datetime="2026-12-16">December 16, 2026</time></p><a class="btn" href="#donate">Support Sophia</a></div>
+<p class="date">Canvassing ends &middot; <time id="canvassing-deadline" datetime="2026-12-15T00:00:00+08:00">End of December 14, 2026 (PHT)</time><br>Coronation &middot; <time datetime="2026-12-16">December 16, 2026</time></p>
+<div class="canvassing-countdown" hidden>
+  <p id="countdown-label">Time left until canvassing ends</p>
+  <div class="countdown-units" role="timer" aria-labelledby="countdown-label">
+    <span><strong data-countdown-unit="86400">00</strong>days</span>
+    <span><strong data-countdown-unit="3600">00</strong>hours</span>
+    <span><strong data-countdown-unit="60">00</strong>minutes</span>
+    <span><strong data-countdown-unit="1">00</strong>seconds</span>
+  </div>
+</div>
+<a class="btn" href="#donate">Support Sophia</a></div>
 <a class="photo-link hero-portrait" href="media/A9lml4NQ.jpeg">
   <img src="media/A9lml4NQ.jpeg" width="3024" height="4032" alt="Sophia wearing a white dress and holding a sunflower">
 </a>
@@ -71,6 +86,35 @@ html:has(.photo-viewer[open]){overflow:hidden}
   <img alt="">
 </dialog>
 <script>
+  const canvassingDeadline = Date.parse(document.querySelector('#canvassing-deadline').dateTime);
+  const countdown = document.querySelector('.canvassing-countdown');
+  const countdownUnits = countdown.querySelector('.countdown-units');
+
+  function updateCountdown() {
+    let remaining = Math.ceil((canvassingDeadline - Date.now()) / 1000);
+    if (remaining <= 0) {
+      countdown.querySelector('#countdown-label').textContent = 'Canvassing has ended';
+      countdownUnits.hidden = true;
+      return false;
+    }
+
+    for (const unit of countdownUnits.querySelectorAll('[data-countdown-unit]')) {
+      const secondsPerUnit = Number(unit.dataset.countdownUnit);
+      unit.textContent = String(Math.floor(remaining / secondsPerUnit)).padStart(2, '0');
+      remaining %= secondsPerUnit;
+    }
+    return true;
+  }
+
+  if (Number.isFinite(canvassingDeadline)) {
+    countdown.hidden = false;
+    if (updateCountdown()) {
+      const countdownInterval = setInterval(() => {
+        if (!updateCountdown()) clearInterval(countdownInterval);
+      }, 1000);
+    }
+  }
+
   const photoViewer = document.querySelector('.photo-viewer');
   const enlargedPhoto = photoViewer.querySelector('img');
   const galleryPhotos = [...document.querySelectorAll('.gallery .photo-link')];
