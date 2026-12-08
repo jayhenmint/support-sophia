@@ -70,21 +70,29 @@ h3 { font-size: 23px; }
 .hero-portrait { grid-area: portrait; align-self: center; display: block; }
 .hero-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 40%; }
 .hero-actions { grid-area: actions; }
-.candidate-details { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 18px; }
+.candidate-details { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; }
 .candidate-details dt { color: var(--muted); font-size: 13px; }
 .candidate-details dd { margin: 0; font-weight: 650; }
 
-.hero-deadline { padding: 12px 0; border-block: 1px solid var(--line); }
+.hero-deadline { padding-top: 12px; border-top: 1px solid var(--line); }
 .hero-event-dates { margin: 0; color: var(--ink); font-size: 14px; }
-.canvassing-countdown { margin-top: 7px; }
-.canvassing-countdown p { margin-bottom: 7px; color: var(--muted); font-size: 13px; }
+.canvassing-countdown {
+  margin-top: 12px;
+  padding: 12px clamp(10px, 3vw, 16px);
+  border: 1px solid #dccce0;
+  border-top: 3px solid var(--plum);
+  background: #f2eaf4;
+}
+.canvassing-countdown p { margin: 0; color: var(--plum); font-size: 16px; font-weight: 700; }
 .countdown-units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.countdown-units span { padding: 0 8px; color: var(--muted); font-size: 12px; text-align: center; }
-.countdown-units span + span { border-left: 1px solid var(--line); }
+.canvassing-countdown .countdown-units { margin-top: 8px; }
+.countdown-units span { padding: 0 3px; color: var(--ink); font-size: 12px; text-align: center; }
+.countdown-units span + span { border-left: 1px solid #dccce0; }
 .countdown-units strong {
   display: block;
   color: var(--plum);
-  font: 400 clamp(24px, 3.8vw, 36px)/1.15 var(--serif);
+  font-size: clamp(28px, 4vw, 39px);
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -133,7 +141,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 
 @media (max-width: 680px) {
   .masthead { padding-block: 17px; }
-  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "portrait" "actions"; gap: 19px; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "actions" "portrait"; gap: 19px; }
   .hero-intro h1 { font-size: clamp(39px, 8.5vw, 57px); }
   .hero-intro .btn { width: 100%; }
   .hero-portrait { max-width: 520px; }
@@ -166,22 +174,14 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
     <p>Join us in supporting Sophia on her journey in the Search for Mr. &amp; Ms. MTC 2026. Your generosity and encouragement mean so much.</p>
     <a class="btn" href="#donate">Support Sophia <span class="btn-arrow" aria-hidden="true">&darr;</span></a>
   </div>
-  <a class="photo-link hero-portrait" href="media/A9lml4NQ.jpeg">
-    <img src="media/A9lml4NQ.jpeg" width="3024" height="4032" alt="Sophia wearing a white dress and holding a sunflower">
-  </a>
   <div class="hero-actions">
-    <dl class="candidate-details">
-      <div><dt>Candidate</dt><dd>Sophia Vienne B. Gastilo</dd></div>
-      <div><dt>Grade</dt><dd>3</dd></div>
-      <div><dt>Section</dt><dd>Rainbow</dd></div>
-    </dl>
     <div class="hero-deadline">
       <p class="hero-event-dates">
         Canvassing &middot; <time id="canvassing-deadline" datetime="2026-12-15T00:00:00+08:00">December 14, 2026</time><br>
         Coronation &middot; <time datetime="2026-12-16">December 16, 2026</time>
       </p>
       <div class="canvassing-countdown" hidden>
-        <p id="countdown-label">Time remaining</p>
+        <p id="countdown-label">Canvassing ends in</p>
         <div class="countdown-units" role="timer" aria-labelledby="countdown-label">
           <span><strong data-countdown-unit="86400">00</strong>days</span>
           <span><strong data-countdown-unit="3600">00</strong>hours</span>
@@ -190,7 +190,15 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
         </div>
       </div>
     </div>
+    <dl class="candidate-details">
+      <div><dt>Candidate</dt><dd>Sophia Vienne B. Gastilo</dd></div>
+      <div><dt>Grade</dt><dd>3</dd></div>
+      <div><dt>Section</dt><dd>Rainbow</dd></div>
+    </dl>
   </div>
+  <a class="photo-link hero-portrait" href="media/A9lml4NQ.jpeg">
+    <img src="media/A9lml4NQ.jpeg" width="3024" height="4032" alt="Sophia wearing a white dress and holding a sunflower">
+  </a>
 </section>
 <section class="section" aria-labelledby="photos-heading">
   <h2 id="photos-heading">Meet Sophia</h2>
