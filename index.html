@@ -165,13 +165,11 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .candidate-details { gap: 6px 14px; }
   .gallery { grid-auto-columns: 72%; gap: 10px; }
   .gallery-swipe { display: inline; }
+  .donation { grid-template-columns: minmax(0, 1fr); }
+  .qr { max-width: 200px; justify-self: center; }
 }
 @media (max-width: 360px) {
   .candidate-details div:first-child { flex-basis: 100%; }
-}
-@media (max-width: 470px) {
-  .donation { grid-template-columns: minmax(0, 1fr); }
-  .qr { max-width: 200px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
