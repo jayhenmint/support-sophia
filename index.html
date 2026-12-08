@@ -126,9 +126,25 @@ h3 { font-size: 23px; }
 .qr img { width: 100%; height: 100%; object-fit: contain; }
 .donation p:last-child, .donors p:last-child { margin-bottom: 0; }
 .donor-list { max-width: 650px; margin: 18px 0; padding: 0; list-style: none; }
-.donor-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-block: 1px solid var(--line); }
-.donor-list li + li { border-top: 0; }
-.amount { color: var(--plum); font-weight: 700; white-space: nowrap; }
+.donor-list:has(> li + li) { padding-inline-start: 2rem; list-style-type: decimal; }
+.donor-list li { padding: 12px 0; border-top: 1px solid var(--line); }
+.donor-list li:last-child { border-bottom: 1px solid var(--line); }
+.donor-list li::marker { color: var(--plum); font-weight: 700; font-variant-numeric: tabular-nums; }
+.donor-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.donor-identity { display: flex; align-items: center; gap: 10px; font-weight: 650; overflow-wrap: anywhere; }
+.donor-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border: 1px solid #dccce0;
+  border-radius: 50%;
+  background: #f2eaf4;
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 700;
+}
+.amount { color: var(--plum); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 
 html:has(.photo-viewer[open]) { overflow: hidden; }
@@ -229,10 +245,15 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 <section class="donors" id="donors" aria-labelledby="donors-heading">
   <h2 id="donors-heading">Our generous supporters</h2>
   <p>Thank you to everyone who supports Sophia!</p>
-  <ul class="donor-list">
-    <!-- Replace the sample row below when adding real, verified donors. -->
-    <li><span>Anonymous Donor</span><span class="amount" aria-label="Amount hidden">&#8369;***.**</span></li>
-  </ul>
+  <ol class="donor-list" role="list">
+    <!-- Use this row structure for additional verified donors. -->
+    <li>
+      <div class="donor-row">
+        <span class="donor-identity"><span class="donor-avatar" aria-hidden="true">AD</span><span>Anonymous Donor</span></span>
+        <span class="amount" aria-label="Amount hidden">&#8369;***.**</span>
+      </div>
+    </li>
+  </ol>
   <p class="muted">Anonymous donations are welcome. Names and amounts are published only with permission.</p>
 </section>
 <footer>Thank you for your kindness and support!<br>Support Sophia • Search for Mr. &amp; Ms. MTC 2026</footer>
