@@ -1,75 +1,164 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Support Sophia | Search for Mr. &amp; Ms. MTC</title><style>
-:root{--purple:#542984;--ink:#2a2035;--muted:#62536e;--line:#ded2ea;--gold:#9b631c}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fcfaff;color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:24px}header{text-align:center;padding:25px 0 28px}header strong{display:block;font:700 24px Georgia,serif;color:var(--purple)}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:750;text-transform:uppercase;color:var(--purple)}header .eyebrow{display:block;margin-top:7px}h1{font-family:Georgia,serif}h2{font-family:Georgia,serif;font-size:32px;line-height:1.2;margin:0 0 12px;color:var(--purple)}p{margin:0 0 16px}[hidden]{display:none!important}.btn{display:inline-block;background:var(--purple);color:white;padding:12px 25px;border-radius:100px;text-decoration:none;font-weight:700}.btn:hover{background:#412064}.btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.section{padding:38px 0}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 5px 20px #5429840d}.donation{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:center;max-width:760px;margin:22px auto 0}.qr{width:100%;aspect-ratio:1;display:grid;place-items:center;text-align:center;border:1px dashed #a485c2;background:#fff;border-radius:12px;color:var(--muted);padding:12px}.qr img{width:100%;height:100%;object-fit:contain}.center{text-align:center}.muted{color:var(--muted);font-size:14px}.donors{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}.donor-list{list-style:none;padding:0;margin:22px 0;text-align:left}.donor-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 8px;border-bottom:1px solid var(--line)}.donor-row{align-items:center}.donor-identity{display:flex;align-items:center;gap:10px}.donor-avatar{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:#e9dcf5;color:var(--purple);font-size:13px;font-weight:700}.amount{font-weight:700;color:var(--purple);white-space:nowrap}.rule{width:42px;height:2px;background:var(--gold);margin:15px auto}footer{text-align:center;padding:28px;font-size:13px;color:var(--muted)}@media(max-width:650px){main{padding:14px}.donation{grid-template-columns:1fr}.qr{max-width:220px;margin:auto}.card,.donors{padding:22px}.donation{gap:20px}}
-.hero{
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-  grid-template-areas:"intro portrait" "actions portrait";
-  gap:22px clamp(24px,5vw,48px);align-items:start;
-  padding:clamp(28px,5vw,52px);border:1px solid #70458c;border-radius:28px;
-  background:radial-gradient(ellipse at 95% 0%,#754a93,transparent 58%),#3d2058;
-  color:#fbf4ff;box-shadow:0 18px 42px #3d205826;
+:root {
+  --paper: #faf8f3;
+  --ink: #30272e;
+  --muted: #655a62;
+  --plum: #502b59;
+  --gold: #8a612e;
+  --line: #d9cfc6;
+  --serif: Georgia, "Times New Roman", serif;
 }
-.hero-intro{grid-area:intro;align-self:end}
-.hero-intro h1{margin:0 0 14px;color:#fff;font-size:clamp(42px,5vw,62px);line-height:1;letter-spacing:-.035em}
-.hero-intro h1 span{display:block;color:#f6d9ff}
-.hero-intro p{max-width:40ch;margin:0;color:#f4e8fb}
-.hero-actions{grid-area:actions}
-.candidate-details{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px}
-.candidate-details dt{color:#e2caee;font-size:13px}
-.candidate-details dd{margin:0;font-weight:700;color:#fff}
-.hero-deadline{margin:0 0 20px;padding:14px;border:1px solid #d9bfe9;border-radius:16px;background:#f8f0fc;color:var(--ink)}
-.hero-deadline-date,.canvassing-countdown p{margin:0;color:var(--purple)}
-.hero-deadline-date strong{display:block}
-.hero-deadline-date time{font-size:14px;color:var(--muted)}
-.canvassing-countdown{margin-top:10px}
-.canvassing-countdown p{margin-bottom:6px;font-size:13px;font-weight:700}
-.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
-.countdown-units span{padding:6px 2px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:clamp(10px,2.8vw,13px)}
-.countdown-units strong{display:block;font-size:clamp(19px,4vw,27px);font-variant-numeric:tabular-nums;line-height:1.25;color:var(--purple)}
-.hero-intro .btn{margin-top:16px;background:#fff;color:var(--purple);text-align:center}
-.hero-intro .btn:hover{background:#f6d9ff}
-.hero .btn:focus-visible,.hero .hero-portrait:focus-visible{outline-color:#f6d9ff}
-.hero-coronation{margin:0;font-size:14px;color:#f4e8fb}
-.hero-portrait{
-  grid-area:portrait;align-self:center;justify-self:center;display:block;
-  width:100%;max-width:450px;padding:6px;border:1px solid #ab86c1;
-  border-radius:22px;background:#f7e9fc;box-shadow:0 12px 26px #2712374d;
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+main { width: min(100%, 1060px); margin-inline: auto; padding-inline: clamp(18px, 5vw, 54px); }
+p { margin: 0 0 14px; }
+[hidden] { display: none !important; }
+h2, h3 { margin: 0 0 10px; font-family: var(--serif); line-height: 1.15; }
+h2 { color: var(--plum); font-size: clamp(31px, 4.3vw, 44px); font-weight: 400; }
+h3 { font-size: 23px; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 22px);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
 }
-.hero-portrait:hover{border-color:#fff;background:#fff}
-.hero-portrait img{display:block;width:100%;height:auto;border-radius:16px}
-@media(max-width:680px){
-  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "portrait" "actions";gap:20px;padding:clamp(18px,5vw,28px)}
-  .hero-intro h1{font-size:clamp(39px,8vw,56px)}
-  .hero-intro .btn{display:block}
-  .candidate-details{gap:8px 14px}
-  .hero-portrait img{aspect-ratio:5/4;object-fit:cover;object-position:center 36%}
+.school-logo { display: block; flex: none; width: clamp(50px, 9vw, 72px); height: auto; border-radius: 50%; }
+.masthead strong { display: block; color: var(--plum); font: 700 clamp(18px, 2.6vw, 25px)/1.2 var(--serif); }
+.masthead span { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-areas: "intro portrait" "actions portrait";
+  align-items: start;
+  gap: 22px clamp(28px, 6vw, 68px);
+  padding-block: clamp(30px, 6vw, 62px);
 }
-@media(max-width:360px){.candidate-details div:first-child{flex-basis:100%}}
-.school-logo{display:block;width:clamp(80px,16vw,112px);height:auto;margin:0 auto 14px;border-radius:50%}
-.gallery{
-  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,32%);
-  gap:16px;width:100%;max-width:900px;margin:auto;padding-bottom:12px;
-  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
-  scrollbar-color:#a485c2 #f7f0fc;
+.hero-intro { grid-area: intro; align-self: end; }
+.hero-intro h1 {
+  margin: 0 0 14px;
+  font: 400 clamp(42px, 6vw, 72px)/1.02 var(--serif);
+  letter-spacing: -.035em;
 }
-.gallery .photo-link{display:block;scroll-snap-align:start}
-.gallery:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.gallery .photo-link:focus-visible{outline-offset:-4px}
-.gallery img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px}
-.photo-link{cursor:zoom-in}
-.photo-link:focus-visible,.photo-viewer button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-html:has(.photo-viewer[open]){overflow:hidden}
-.photo-viewer{max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:hidden;margin:auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:white}
-.photo-viewer::backdrop{background:#2a2035d9}
-.photo-viewer form{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.photo-viewer button{min-height:44px;padding:6px 16px;border:0;border-radius:24px;background:var(--purple);color:white;font:inherit;cursor:pointer}
-.photo-viewer .photo-arrow{min-width:44px;padding:0;font-size:24px;line-height:1}
-.photo-viewer img{display:block;width:auto;height:auto;margin:0 auto;max-width:min(calc(100vw - 56px),900px);max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);object-fit:contain;border-radius:8px}
-@media(max-width:650px){.gallery{grid-auto-columns:minmax(0,78%);gap:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero-intro h1 span { display: block; color: var(--plum); font-style: italic; }
+.hero-intro p { max-width: 42ch; margin: 0 0 17px; }
+.btn {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 19px;
+  border: 1px solid var(--plum);
+  background: var(--plum);
+  color: white;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.btn:hover { border-color: #3c1e44; background: #3c1e44; }
+.btn:focus-visible, .gallery:focus-visible, .photo-link:focus-visible, .photo-viewer button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.hero-portrait { grid-area: portrait; align-self: center; display: block; }
+.hero-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 40%; }
+.hero-actions { grid-area: actions; }
+.candidate-details { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 18px; }
+.candidate-details dt { color: var(--muted); font-size: 13px; }
+.candidate-details dd { margin: 0; font-weight: 650; }
+
+.hero-deadline { padding: 12px 0; border-block: 1px solid var(--line); }
+.hero-deadline-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; }
+.hero-deadline-date strong { color: var(--plum); }
+.hero-deadline-date time, .hero-coronation { color: var(--muted); font-size: 14px; }
+.canvassing-countdown { margin-top: 7px; }
+.canvassing-countdown p { margin-bottom: 7px; color: var(--muted); font-size: 13px; }
+.countdown-units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.countdown-units span { padding: 0 8px; color: var(--muted); font-size: 12px; text-align: center; }
+.countdown-units span + span { border-left: 1px solid var(--line); }
+.countdown-units strong {
+  display: block;
+  color: var(--plum);
+  font: 400 clamp(24px, 3.8vw, 36px)/1.15 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.hero-coronation { margin: 11px 0 0; }
+
+.section, .donors { padding-block: clamp(28px, 5vw, 52px); border-top: 1px solid var(--line); }
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #a492a7 var(--paper);
+}
+.gallery .photo-link { display: block; scroll-snap-align: start; }
+.gallery .photo-link:focus-visible { outline-offset: -4px; }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
+.gallery-swipe { display: none; }
+.photo-link { cursor: zoom-in; }
+
+.donation {
+  display: grid;
+  grid-template-columns: minmax(140px, 210px) minmax(0, 1fr);
+  gap: clamp(18px, 4vw, 38px);
+  align-items: center;
+  max-width: 760px;
+  margin-top: 20px;
+}
+.qr { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 10px; border: 1px solid var(--line); background: #fff; text-align: center; }
+.qr img { width: 100%; height: 100%; object-fit: contain; }
+.donation p:last-child, .donors p:last-child { margin-bottom: 0; }
+.donor-list { max-width: 650px; margin: 18px 0; padding: 0; list-style: none; }
+.donor-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-block: 1px solid var(--line); }
+.donor-list li + li { border-top: 0; }
+.amount { color: var(--plum); font-weight: 700; white-space: nowrap; }
+footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+html:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer { max-width: calc(100% - 24px); max-height: calc(100% - 24px); overflow: hidden; margin: auto; padding: 10px; border: 1px solid var(--line); background: var(--paper); }
+.photo-viewer::backdrop { background: #242024d9; }
+.photo-viewer form { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.photo-viewer button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+.photo-viewer .photo-arrow { min-width: 44px; padding: 0; font-size: 22px; line-height: 1; }
+.photo-viewer img { display: block; width: auto; height: auto; margin: auto; max-width: min(calc(100vw - 56px), 900px); max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); object-fit: contain; }
+
+@media (max-width: 680px) {
+  .masthead { padding-block: 17px; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "portrait" "actions"; gap: 19px; }
+  .hero-intro h1 { font-size: clamp(39px, 8.5vw, 57px); }
+  .hero-portrait { max-width: 520px; }
+  .hero-portrait img { aspect-ratio: 5/4; object-position: 50% 36%; }
+  .candidate-details { gap: 6px 14px; }
+  .gallery { grid-auto-columns: 72%; gap: 10px; }
+  .gallery-swipe { display: inline; }
+}
+@media (max-width: 360px) {
+  .candidate-details div:first-child { flex-basis: 100%; }
+}
+@media (max-width: 470px) {
+  .donation { grid-template-columns: minmax(0, 1fr); }
+  .qr { max-width: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 </style></head><body><main>
-<!-- Add the confirmed donation-qr.png beside this file. -->
-<header><img class="school-logo" src="media/logo.jpeg" width="629" height="631" alt="MTC school seal"><strong>Mother Theresa Colegio de Bula, Inc.</strong><span class="eyebrow">Search for Mr. &amp; Ms. MTC 2026</span><div class="rule"></div></header>
+<header class="masthead">
+  <img class="school-logo" src="media/logo.jpeg" width="629" height="631" alt="MTC school seal">
+  <div>
+    <strong>Mother Theresa Colegio de Bula, Inc.</strong>
+    <span>Search for Mr. &amp; Ms. MTC 2026</span>
+  </div>
+</header>
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-intro">
     <h1 id="hero-title">Let’s support <span>Sophia!</span></h1>
@@ -91,7 +180,7 @@ html:has(.photo-viewer[open]){overflow:hidden}
         <time id="canvassing-deadline" datetime="2026-12-15T00:00:00+08:00">End of December 14, 2026 (PHT)</time>
       </p>
       <div class="canvassing-countdown" hidden>
-        <p id="countdown-label">Time left until canvassing ends</p>
+        <p id="countdown-label">Time remaining</p>
         <div class="countdown-units" role="timer" aria-labelledby="countdown-label">
           <span><strong data-countdown-unit="86400">00</strong>days</span>
           <span><strong data-countdown-unit="3600">00</strong>hours</span>
@@ -104,8 +193,8 @@ html:has(.photo-viewer[open]){overflow:hidden}
   </div>
 </section>
 <section class="section" aria-labelledby="photos-heading">
-  <h2 class="center" id="photos-heading">Meet Sophia</h2>
-  <p class="center muted" id="gallery-hint">Swipe or scroll sideways. Select a photo to see it in full.</p>
+  <h2 id="photos-heading">Meet Sophia</h2>
+  <p class="muted" id="gallery-hint"><span class="gallery-swipe">Swipe or scroll sideways. </span>Select a photo to see it in full.</p>
   <div class="gallery" role="region" tabindex="0" aria-label="Photos of Sophia" aria-describedby="gallery-hint">
     <a class="photo-link" href="media/A9lml4NQ.jpeg"><img src="media/A9lml4NQ.jpeg" width="3024" height="4032" alt="Sophia wearing a white dress and holding a sunflower"></a>
     <a class="photo-link" href="media/38GyX2C3.jpeg"><img src="media/38GyX2C3.jpeg" width="3024" height="4032" loading="lazy" alt="Sophia smiling with a sunflower in a garden"></a>
@@ -114,16 +203,32 @@ html:has(.photo-viewer[open]){overflow:hidden}
     <a class="photo-link" href="media/_FYLJ_4h.jpeg"><img src="media/_FYLJ_4h.jpeg" width="3024" height="4032" loading="lazy" alt="Sophia posing in her purple and white uniform outside a classroom"></a>
   </div>
 </section>
-<section class="section" id="donate"><div class="center"><div class="eyebrow">Give with kindness</div><h2>Scan to donate</h2><p>Any amount is sincerely appreciated.</p></div><article class="card donation"><div class="qr"><img src="media/qr.png" alt="Official donation payment QR code" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Official payment QR<br><small>To be added</small></span></div><div><h3>Online donation</h3><p>Open a compatible payment app, scan the official QR code and enter your preferred donation amount.</p><p class="muted">Please verify the recipient before sending. Payment QR and recipient details are pending confirmation.</p></div></article></section>
-<section class="donors" id="donors"><div class="eyebrow">With heartfelt gratitude</div><h2>Our generous supporters</h2><div class="rule"></div><p>Thank you to everyone who supports Sophia!</p><ul class="donor-list">
-<!-- Replace the sample row below when adding real, verified donors. -->
-<li class="donor-row">
-  <span class="donor-identity">
-    <span class="donor-avatar" aria-hidden="true">AD</span>
-    <span>Anonymous Donor <span class="muted"></span><br><small class="muted"></small></span>
-  </span>
-  <span class="amount" aria-label="Amount hidden">&#8369;***.**</span>
-</li></ul><p class="muted">Anonymous donations are welcome. Names and amounts are published only with permission.</p></section><footer>Thank you for your kindness and support!<br>Support Sophia • Search for Mr. &amp; Ms. MTC 2026</footer></main>
+<section class="section" id="donate" aria-labelledby="donate-heading">
+  <h2 id="donate-heading">Scan to donate</h2>
+  <p>Any amount is sincerely appreciated.</p>
+  <article class="donation">
+    <div class="qr">
+      <img src="media/qr.png" alt="Official donation payment QR code" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span hidden>Official payment QR<br><small>To be added</small></span>
+    </div>
+    <div>
+      <h3>Online donation</h3>
+      <p>Open a compatible payment app, scan the official QR code and enter your preferred donation amount.</p>
+      <p class="muted">Please verify the recipient before sending. Payment QR and recipient details are pending confirmation.</p>
+    </div>
+  </article>
+</section>
+<section class="donors" id="donors" aria-labelledby="donors-heading">
+  <h2 id="donors-heading">Our generous supporters</h2>
+  <p>Thank you to everyone who supports Sophia!</p>
+  <ul class="donor-list">
+    <!-- Replace the sample row below when adding real, verified donors. -->
+    <li><span>Anonymous Donor</span><span class="amount" aria-label="Amount hidden">&#8369;***.**</span></li>
+  </ul>
+  <p class="muted">Anonymous donations are welcome. Names and amounts are published only with permission.</p>
+</section>
+<footer>Thank you for your kindness and support!<br>Support Sophia • Search for Mr. &amp; Ms. MTC 2026</footer>
+</main>
 <dialog class="photo-viewer" aria-label="Enlarged photo">
   <form method="dialog">
     <button class="photo-arrow" type="button" data-photo-step="-1" aria-label="Previous photo">&#8592;</button>
